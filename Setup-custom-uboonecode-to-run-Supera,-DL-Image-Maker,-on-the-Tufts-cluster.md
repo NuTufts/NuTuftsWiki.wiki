@@ -21,4 +21,51 @@ The basic outline is
 * `cd uboonecode`
 * `git checkout -b DL_br_larcv2 origin/DL_br_larcv2`
 
-Here we have to hack a little. We need to make sure we do not setup `larcv 1`, which this version of uboonecode will try to do.
+Here we have to hack a little. We need to make sure we do not setup `larcv 1`, which this version of uboonecode will try to do. Expect this part to change or become obsolete.
+
+* Open `ups/product_deps` with emacs
+* Comment out larcv
+* Change `cetbuildtools` version to `v7_02_01`
+* exit emacs
+
+OK, back to the normal instructions
+
+* `mrbsetenv`. you should see the following
+
+```
+Singularity singularity-uboonecode-sl6-v06_26_01_20_e10prof.img:/cluster/kappa/wongjiradlab/twongj01/uboonecode/dev2/srcs/uboonecode/ups> mrbsetenv
+The working build directory is /cluster/kappa/wongjiradlab/twongj01/uboonecode/dev2/build_slf6.x86_64
+The source code directory is /cluster/kappa/wongjiradlab/twongj01/uboonecode/dev2/srcs
+----------- check this block for errors -----------------------
+----------------------------------------------------------------
+```
+
+You need a copy of `larcv2` now
+
+* go to your `newDev` directory `cd ${MRB_TOP}`
+* `git clone https://github.com/nutufts/larcv2`
+* `cd larcv2`
+* `source configure.sh`
+
+```
+Singularity singularity-uboonecode-sl6-v06_26_01_20_e10prof.img:/cluster/kappa/wongjiradlab/twongj01/uboonecode/dev2/larcv2> source configure.sh 
+Warning ... missing OpenCV Numpy support. Build without them.
+
+LArCV FYI shell env. may useful for external packages:
+    LARCV_INCDIR   = /cluster/kappa/wongjiradlab/twongj01/uboonecode/dev2/larcv2/build/include
+    LARCV_LIBDIR   = /cluster/kappa/wongjiradlab/twongj01/uboonecode/dev2/larcv2/build/lib
+    LARCV_BUILDDIR = /cluster/kappa/wongjiradlab/twongj01/uboonecode/dev2/larcv2/build
+
+Finish configuration. To build, type:
+> make -j4
+```
+
+
+* `make -j4`
+
+After LArCV2 is built, we now setup `Supera`
+
+* `cd srcs/uboonecode/uboone/LArCVImageMaker`
+
+
+
