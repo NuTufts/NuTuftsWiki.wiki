@@ -1,6 +1,6 @@
 Use these instructions if what you want to do is run Supera on the Tufts cluster.  Furthermore, you want to be able to run a custom version of uboonecode that you can edit.
 
-The basic outline is
+## Setup the container (for the first time)
 
 * start singularity: `module load singularity` 
 * start a uboonecode singularity container on Tufts
@@ -60,12 +60,15 @@ Finish configuration. To build, type:
 > make -j4
 ```
 
-
+* `git checkout develop`
 * `make -j4`
 
 After LArCV2 is built, we now setup `Supera`
 
-* `cd srcs/uboonecode/uboone/LArCVImageMaker`
+* `cd ${MRB_TOP}/srcs/uboonecode/uboone/LArCVImageMaker`
+* `chmod +x setup.sh`
+
+## Setup the container (not the first time)
 
 
 
