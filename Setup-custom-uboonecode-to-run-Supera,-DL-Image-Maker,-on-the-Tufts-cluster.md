@@ -67,6 +67,9 @@ After LArCV2 is built, we now setup `Supera`
 
 * `cd ${MRB_TOP}/srcs/uboonecode/uboone/LArCVImageMaker`
 * `chmod +x setup.sh`
+* ./setup.sh uboone
+
+Now if you `ls` you should see some soft-link files.
 
 ## Setup the container (not the first time)
 
@@ -111,6 +114,21 @@ OK, now you should be able to run
     mrbsetenv
 
 If no errors, you're all set.
+
+## Build your copy of uboonecode
+
+If you went through the trouble above, it's likely that you're trying to make a custom class that prepares some training images. This means modifying or making a new Supera class.  More on that in another tutorial, but assuming you made changes or added a class, you want to build your code.
+
+On Tufts, the login node only allows commands to run for 15 minutes max. If you go over, you get booted from the machine and might get a warning from one of the admins. This means that you'll need to build your code on one of the worker nodes on the grid.
+
+We have a script to help with this.
+
+In the same folder as the container, `/cluster/kappa/wongjiradlab/larbys/images/singularity-uboonecode/`, you'll find the two scripts
+
+* `build_uboonecode.sh`
+* `submit_buildjob.sh`
+
+Copy these files somewhere in your working directory.
 
 
 
