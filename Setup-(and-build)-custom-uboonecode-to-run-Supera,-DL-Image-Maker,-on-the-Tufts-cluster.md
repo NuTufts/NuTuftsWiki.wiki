@@ -128,7 +128,7 @@ In the same folder as the container, `/cluster/kappa/wongjiradlab/larbys/images/
 * `build_uboonecode.sh`
 * `submit_buildjob.sh`
 
-Copy these files somewhere in your working directory.
+Copy these files somewhere in your working directory. One suggestion is the same folder where `localProducts-blah-blah-blah` is.
 
 The script is short, so we show you what's in it
 
