@@ -1,5 +1,23 @@
 Use these instructions if what you want to do is run Supera on the Tufts cluster.  Furthermore, you want to be able to run a custom version of uboonecode that you can edit.
 
+## A quick note about life inside and outside the container
+
+The filesystem paths are slightly different inside the container (due to a choice by the admins, for which we have no control and must live with -- I'm sure there is a good reason).
+
+Outside the container, on the login node, our network drive is at
+
+    /cluster/tufts/wongjiradlab
+
+Outside the container, but on the worker nodes, the network drive is at
+
+    /cluster/kappa/90-days-archive/wongjiradlab
+
+Inside the container, regardless of on the login or worker nodes, the drive is at
+
+    /cluster/kapp/wongjiradlab
+
+This is something to remember as you set paths for scripts and such.
+
 ## Setup the container (for the first time)
 
 * start singularity: `module load singularity` 
@@ -167,5 +185,28 @@ cd srcs/uboonecode
 mrb i
 ```
 
-Note that it did much of the commands from the "setting up the code (not for the first time)" section. (You can make another copy of this and remove the last line, to have it as a setup script.)
+Note that it did much of the commands from the "setting up the code (not for the first time)" section. The only difference is that it calls `mrb i`, which starts the build.  (You can make another copy of this and remove the last line, to have it as a setup script.)
+
+The above script does not need any modifications, but you can see it needs to know where your code lives.
+
+We will run this script on the worker node.
+
+To do this, we use the launch script, `submit_buildjob.sh`.
+
+```
+#!/bin/bash                                                                                                                                                                                                 
+
+#SBATCH --job-name=ubcode-build-tmw                                                                                                                                                                         
+#SBATCH --output=log-ubcode-build-tmw                                                                                                                                                                       
+#SBATCH --partition batch                                                                                                                                                                                   
+#SBATCH --time=1-00:00:00                                                                                                                                                                                   
+#SBATCH --mem-per-cpu=4000                                                                                                                                                                                  
+
+CONTAINER=/cluster/kappa/90-days-archive/wongjiradlab/larbys/images/singularity-uboonecode/singularity-uboonecode-sl6-v06_26_01_20_e10prof.img
+WORKDIR=/cluster/tufts/wongjiradlab/twongj01/uboonecode/dev2
+WORKDIR_INCONTAINER=/cluster/kappa/wongjiradlab/twongj01/uboonecode/dev2
+
+module load singularity
+singularity exec ${CONTAINER} bash -c "cd ${WORKDIR_INCONTAINER} && source build_uboonecode.sh ${WORKDIR_INCONTAINER}"
+```
 
