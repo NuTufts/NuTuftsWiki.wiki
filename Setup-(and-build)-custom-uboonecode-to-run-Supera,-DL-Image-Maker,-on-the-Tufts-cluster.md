@@ -167,3 +167,5 @@ cd srcs/uboonecode
 mrb i
 ```
 
+Note that it did much of the commands from the "setting up the code (not for the first time)" section. (You can make another copy of this and remove the last line, to have it as a setup script.)
+
