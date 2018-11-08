@@ -191,7 +191,7 @@ The above script does not need any modifications, but you can see it needs to kn
 
 We will run this script on the worker node.
 
-To do this, we use the launch script, `submit_buildjob.sh`.
+To do this, we use the launch script, `submit_buildjob.sh`. You'll need to edit it. Since it's short, we show it here.
 
 ```
 #!/bin/bash                                                                                                                                                                                                 
@@ -209,4 +209,34 @@ WORKDIR_INCONTAINER=/cluster/kappa/wongjiradlab/twongj01/uboonecode/dev2
 module load singularity
 singularity exec ${CONTAINER} bash -c "cd ${WORKDIR_INCONTAINER} && source build_uboonecode.sh ${WORKDIR_INCONTAINER}"
 ```
+The first part of the script has a bunch of lines starting with `#SBATCH`. These are comments with respect to the bash shell, which is interpreting the commands, but to the job submission program, `sbatch`, it will read these lines to configure the job. So don't delete these.
+
+Things to change:
+
+* change the job name and log file to whatever you want. For example, remove my username.
+* change the location of the code directory. you'll notice it's listed twice, that's because of the different paths to the network drive discussed at the top of this page.
+
+To submit the job, simply run
+
+    sbatch submit_buildjob.sh
+
+To check the status of the job
+
+    squeue -u [your username]
+
+You'll see something like
+
+```
+[twongj01@login001 LArCVImageMaker]$ squeue -u twongj01
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+          34932012     batch     build    twongj01  R 1-19:30:03      1 m3n07
+```
+
+Queue codes:
+
+* `R`: running
+* `PD`: waiting in line to run
+
+If it's not there, check your log file (the name of which was specified in `submit_buildjob.sh`).
+
 
