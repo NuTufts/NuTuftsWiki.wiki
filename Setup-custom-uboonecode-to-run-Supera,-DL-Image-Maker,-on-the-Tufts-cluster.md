@@ -70,5 +70,47 @@ After LArCV2 is built, we now setup `Supera`
 
 ## Setup the container (not the first time)
 
+Login to the Tufts cluster, of course.
+
+Setup the shell to be able to use singularity
+
+    module load singularity
+
+Start-up container
+
+    singularity shell singularity-uboonecode-sl6-v06_26_01_20_e10prof.img
+    
+You'll see a prompt. Start up a bash shell by typing
+
+    > bash
+
+OK. You're in the container again, running bash.
+
+Go to the directory you made above.
+
+First setup the `ups` products repository.
+
+    source /products/setup
+
+Now setup `mrb`:
+
+     setup mrb
+
+Setup your local working directory
+
+    source localProducts_larsoft_v06_26_01_14_e10_prof/setup
+
+If you did the hack above, which you probably did, you need to setup the specific version of larcv in the container:
+
+    source /usr/local/larcv/configure.sh
+
+Note, however, you can use your own larcv version (if developing side-by-side), just source `configure.sh` from whatever copy of LArCV you want to use.
+
+OK, now you should be able to run
+
+    mrbsetenv
+
+If no errors, you're all set.
+
 
 
