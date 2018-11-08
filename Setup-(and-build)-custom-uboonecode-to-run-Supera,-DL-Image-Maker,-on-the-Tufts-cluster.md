@@ -239,4 +239,10 @@ Queue codes:
 
 If it's not there, check your log file (the name of which was specified in `submit_buildjob.sh`).
 
+## Running your code
 
+OK, you've got your code built. You're ready to run it.
+
+In the folder with the container, you'll find some example scripts to run your supera job and submit the job to the grid.
+
+Container folder: `/cluster/kappa/90-days-archive/wongjiradlab/larbys/images/singularity-uboonecode`
